@@ -41,6 +41,7 @@ import com.onean.momo.ui.tarot_session.TarotSessionNavigation
 import com.onean.momo.ui.tarot_session.TarotSessionScreen
 import com.onean.momo.ui.tarot_session.TarotSessionUiAction
 import com.onean.momo.ui.tarot_session.TarotSessionViewModel
+import kotlinx.serialization.Serializable
 import timber.log.Timber
 
 @Composable
@@ -49,16 +50,16 @@ fun MainNavigation(modifier: Modifier = Modifier) {
     NavHost(
         modifier = modifier,
         navController = navController,
-        startDestination = "tarot_opening") {
-        composable("tarot_opening") {
+        startDestination = TarotOpeningDestination) {
+        composable<TarotOpeningDestination> {
             TarotOpeningScreen(
                 modifier = Modifier,
                 onStartTarotClick = {
-                    navController.navigate("tarot_session")
+                    navController.navigate(TarotSessionDestination)
                 }
             )
         }
-        composable("tarot_session") {
+        composable<TarotSessionDestination> {
             BackHandler(enabled = true) {
                 Timber.d("consume onBack, so that user can't go back to tarot_opening")
             }
@@ -107,3 +108,8 @@ fun MainNavigation(modifier: Modifier = Modifier) {
         }
     }
 }
+
+@Serializable
+object TarotOpeningDestination
+@Serializable
+object TarotSessionDestination
