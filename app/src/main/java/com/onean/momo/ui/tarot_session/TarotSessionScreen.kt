@@ -127,7 +127,7 @@ fun TarotSessionScreen(
                             .padding(style.drawCardScreenPadding)
                             .fillMaxSize(),
                         drawnCardUiModelList = uiState.drawnCardList,
-                        onSayByeBye = {
+                        onEndSessionClick = {
                             onUiAction(TarotSessionUiAction.EndSession)
                         },
                         selectedOpenCardIndex = selectedOpenCardIndex,

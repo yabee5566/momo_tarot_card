@@ -48,7 +48,7 @@ import kotlinx.coroutines.delay
 fun DrawCardScreen(
     drawnCardUiModelList: ImmutableList<DrawnTarotCardUiModel>,
     selectedOpenCardIndex: Int,
-    onSayByeBye: () -> Unit,
+    onEndSessionClick: () -> Unit,
     onSelectedOpenCardChanged: (Int) -> Unit,
     modifier: Modifier = Modifier,
     dummyCardCount: Int = 12
@@ -150,7 +150,7 @@ fun DrawCardScreen(
                             .align(Alignment.Center)
                             .alpha(if (isLastCard) 1F else 0F),
                         text = stringResource(R.string.end_fortune_telling),
-                        onClick = onSayByeBye
+                        onClick = onEndSessionClick
                     )
                 }
             }
@@ -217,7 +217,7 @@ private fun DrawCardScreenPreview() {
     DrawCardScreen(
         modifier = Modifier.fillMaxSize(),
         drawnCardUiModelList = drawnCardDrawableIdList,
-        onSayByeBye = {},
+        onEndSessionClick = {},
         selectedOpenCardIndex = selectedOpenCardIndex,
         onSelectedOpenCardChanged = { selectedOpenCardIndex = it },
     )
